@@ -1,0 +1,586 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room Management — Aurelia Grand PMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold-accent': '#BB7125',
+        'success': '#1B6B46',
+        'on-success': '#FFFFFF',
+        'success-container': '#E2F4EA',
+        'on-success-container': '#0F452B',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D6',
+        'on-warning-container': '#5C3500',
+        'info': '#12354E',
+        'on-info': '#FFFFFF',
+        'info-container': '#E7F2FF',
+        'on-info-container': '#001D31',
+        'light-primary': '#001F34',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#12354E',
+        'light-on-primary-container': '#DCE9F5',
+        'light-secondary': '#8E4E00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEEE2',
+        'light-on-secondary-container': '#6C3A00',
+        'light-tertiary': '#381202',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#532613',
+        'light-on-tertiary-container': '#FFEDE7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F3',
+        'light-on-background': '#251A08',
+        'light-surface': '#FFF8F3',
+        'light-surface-dim': '#EDD7BA',
+        'light-surface-bright': '#FFF8F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF2E3',
+        'light-surface-container': '#FFEBD2',
+        'light-surface-container-high': '#FBE5C8',
+        'light-surface-container-highest': '#F5DFC2',
+        'light-on-surface': '#251A08',
+        'light-surface-variant': '#DFE3EA',
+        'light-on-surface-variant': '#42474D',
+        'light-outline': '#73777E',
+        'light-outline-variant': '#C2C7CD',
+        'light-inverse-surface': '#3B2E1B',
+        'light-inverse-on-surface': '#FFEEDA',
+        'light-inverse-primary': '#AACAE9',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#AACAE9',
+        'dark-on-primary': '#0F334C',
+        'dark-primary-container': '#12354E',
+        'dark-on-primary-container': '#DCE9F5',
+        'dark-secondary': '#FFB778',
+        'dark-on-secondary': '#4C2700',
+        'dark-secondary-container': '#925000',
+        'dark-on-secondary-container': '#FFD4B2',
+        'dark-tertiary': '#FEB59A',
+        'dark-on-tertiary': '#502411',
+        'dark-tertiary-container': '#532613',
+        'dark-on-tertiary-container': '#FFEDE7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1C1203',
+        'dark-on-background': '#F5DFC2',
+        'dark-surface': '#1C1203',
+        'dark-surface-dim': '#1C1203',
+        'dark-surface-bright': '#443723',
+        'dark-surface-container-lowest': '#160C01',
+        'dark-surface-container-low': '#251A08',
+        'dark-surface-container': '#291E0B',
+        'dark-surface-container-high': '#342815',
+        'dark-surface-container-highest': '#40331F',
+        'dark-on-surface': '#F5DFC2',
+        'dark-surface-variant': '#42474D',
+        'dark-on-surface-variant': '#C2C7CD',
+        'dark-outline': '#8C9197',
+        'dark-outline-variant': '#42474D',
+        'dark-inverse-surface': '#F5DFC2',
+        'dark-inverse-on-surface': '#3B2E1B',
+        'dark-inverse-primary': '#42617C',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-light-scrim/50 z-30 lg:hidden hidden" onclick="toggleSidebar(false)"></div>
+
+    <!-- Fixed Left Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-light-primary text-light-on-primary flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 lg:static lg:shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between gap-3 px-2 pt-1">
+          <a href="/dashboard" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="w-9 h-9 rounded-md bg-gold-accent text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">domain</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary tracking-tight">Aurelia Grand</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary-container">Hospitality PMS</span>
+            </div>
+          </a>
+          <button type="button" class="lg:hidden text-light-on-primary-container hover:text-light-on-primary p-1" aria-label="Close navigation" onclick="toggleSidebar(false)">
+            <span class="material-symbols-outlined" style="font-size: 22px;">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main Navigation" class="flex flex-col gap-1">
+          <a href="/dashboard" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="/rooms" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-light-primary-container text-light-on-primary border border-gold-accent/40 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-gold-accent" style="font-size: 20px; font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bed</span>
+            <span data-design-text-token="label-lg">Room Management</span>
+          </a>
+          <a href="/bookings" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">Bookings</span>
+          </a>
+          <a href="/checkin" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">luggage</span>
+            <span data-design-text-token="label-lg">Check-in / Check-out</span>
+          </a>
+          <a href="/billing" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Billing &amp; Invoices</span>
+          </a>
+          <a href="/guests" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Guest Records</span>
+          </a>
+          <a href="/reports" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">analytics</span>
+            <span data-design-text-token="label-lg">Reports &amp; Analytics</span>
+          </a>
+          <a href="/settings" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-5 border-t border-light-on-primary-container/20">
+        <div class="flex items-center gap-3 px-2 py-1.5">
+          <div class="w-9 h-9 rounded-full bg-light-primary-container border border-gold-accent/50 text-light-on-primary flex items-center justify-center font-title text-title-sm shrink-0">CV</div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-primary truncate">Clara Vance</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container truncate">Front Desk Director</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 lg:px-8 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" class="lg:hidden p-2 rounded border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low" aria-label="Open navigation" onclick="toggleSidebar(true)">
+            <span class="material-symbols-outlined" style="font-size: 20px;">menu</span>
+          </button>
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Room Management</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hierarchy across Standard, Deluxe, and Suite accommodations</p>
+          </div>
+        </div>
+        <button type="button" onclick="openAddRoomModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Add Room</span>
+        </button>
+      </header>
+
+      <main class="flex-1 p-4 lg:p-8 flex flex-col gap-6 max-w-7xl w-full mx-auto">
+        <!-- Category Hierarchy Tabs & Search -->
+        <section class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Room categories">
+            <button type="button" role="tab" aria-selected="true" onclick="filterRooms(&#39;All&#39;, this)" class="cat-tab px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">All Categories (6)</button>
+            <button type="button" role="tab" aria-selected="false" onclick="filterRooms(&#39;Standard&#39;, this)" class="cat-tab px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">Standard Room</button>
+            <button type="button" role="tab" aria-selected="false" onclick="filterRooms(&#39;Deluxe&#39;, this)" class="cat-tab px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">Deluxe Room</button>
+            <button type="button" role="tab" aria-selected="false" onclick="filterRooms(&#39;Suite&#39;, this)" class="cat-tab px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">Suite Room</button>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="relative flex-1 sm:w-64">
+              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-light-on-surface-variant pointer-events-none" style="font-size: 18px;" aria-hidden="true">search</span>
+              <input id="room-search" type="search" oninput="renderRooms()" placeholder="Search room # or bed type..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-9 pr-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            </div>
+            <select id="status-filter" onchange="renderRooms()" aria-label="Filter by availability status" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <option value="All">All Statuses</option>
+              <option value="Available">Available</option>
+              <option value="Occupied">Occupied</option>
+              <option value="Reserved">Reserved</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Room Cards Grid -->
+        <section id="rooms-grid" aria-label="Rooms Directory" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch">
+          <!-- Populated dynamically from JS data -->
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Room Details Modal -->
+  <div id="room-detail-modal" class="fixed inset-0 z-50 bg-light-scrim/50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="detail-room-title">
+    <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 shadow-lg w-full max-w-xl overflow-hidden flex flex-col">
+      <img id="detail-room-img" src alt class="w-full h-52 object-cover">
+      <div class="p-6 flex flex-col gap-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span id="detail-room-badge" class="inline-flex px-2.5 py-0.5 rounded-full font-label text-label-md mb-1.5"></span>
+            <h2 id="detail-room-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary"></h2>
+          </div>
+          <button type="button" onclick="closeModal(&#39;room-detail-modal&#39;)" aria-label="Close details" class="w-8 h-8 rounded-full border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined" style="font-size: 18px;">close</span>
+          </button>
+        </div>
+        <div id="detail-room-specs" class="grid grid-cols-2 gap-3 bg-light-surface-container-low p-4 rounded-md"></div>
+        <div>
+          <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-primary mb-1.5">Amenities &amp; Living Details</h3>
+          <p id="detail-room-amenities" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant"></p>
+        </div>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeModal(&#39;room-detail-modal&#39;)" class="px-4 py-2 rounded border border-light-outline-variant text-light-primary font-label text-label-lg hover:bg-light-surface-container-low">Close</button>
+          <a href="/bookings" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">Book This Room</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Room Modal -->
+  <div id="room-form-modal" class="fixed inset-0 z-50 bg-light-scrim/50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="room-form-title">
+    <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 shadow-lg w-full max-w-lg p-6 flex flex-col gap-5">
+      <div class="flex items-center justify-between gap-3">
+        <h2 id="room-form-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Add New Room</h2>
+        <button type="button" onclick="closeModal(&#39;room-form-modal&#39;)" aria-label="Close form" class="w-8 h-8 rounded-full border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined" style="font-size: 18px;">close</span>
+        </button>
+      </div>
+      <form onsubmit="saveRoom(event)" class="flex flex-col gap-4">
+        <input type="hidden" id="rf-edit-index" value="-1">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Room Number</span>
+            <input id="rf-number" type="text" required placeholder="e.g., #305" class="rounded border border-light-outline-variant px-3.5 py-2 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Category</span>
+            <select id="rf-category" class="rounded border border-light-outline-variant px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <option value="Standard">Standard</option>
+              <option value="Deluxe">Deluxe</option>
+              <option value="Suite">Suite</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Bed Type</span>
+            <input id="rf-bed" type="text" required placeholder="King Bed" class="rounded border border-light-outline-variant px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Capacity</span>
+            <input id="rf-capacity" type="number" min="1" max="8" value="2" required class="rounded border border-light-outline-variant px-3.5 py-2 font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Price / Night ($)</span>
+            <input id="rf-price" type="number" min="50" step="5" value="240" required class="rounded border border-light-outline-variant px-3.5 py-2 font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          </label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Availability Status</span>
+            <select id="rf-status" class="rounded border border-light-outline-variant px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <option value="Available">Available</option>
+              <option value="Occupied">Occupied</option>
+              <option value="Reserved">Reserved</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Room Name</span>
+            <input id="rf-name" type="text" required placeholder="e.g., Classic Courtyard" class="rounded border border-light-outline-variant px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          </label>
+        </div>
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Amenities &amp; Living Area Details</span>
+          <input id="rf-amenities" type="text" required placeholder="Espresso bar, rain shower, 420 sq ft" class="rounded border border-light-outline-variant px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        </label>
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" onclick="closeModal(&#39;room-form-modal&#39;)" class="px-4 py-2 rounded border border-light-outline-variant text-light-primary font-label text-label-lg hover:bg-light-surface-container-low">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">Save Room</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Dialog -->
+  <div id="delete-room-modal" class="fixed inset-0 z-50 bg-light-scrim/50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="delete-room-title">
+    <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 shadow-lg w-full max-w-md p-6 flex flex-col gap-4">
+      <h2 id="delete-room-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Remove Room?</h2>
+      <p id="delete-room-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant"></p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button type="button" onclick="closeModal(&#39;delete-room-modal&#39;)" class="px-4 py-2 rounded border border-light-outline-variant text-light-primary font-label text-label-lg hover:bg-light-surface-container-low">Cancel</button>
+        <button type="button" onclick="confirmDeleteRoom()" class="px-5 py-2 rounded bg-light-error text-light-on-error font-label text-label-lg hover:opacity-90">Delete Room</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-light-primary text-light-on-primary px-4 py-3 rounded-lg shadow-lg flex items-center gap-2.5 hidden" role="status">
+    <span class="material-symbols-outlined text-gold-accent" style="font-size: 20px;" aria-hidden="true">check_circle</span>
+    <span id="toast-msg" data-design-text-token="label-lg" class="font-label text-label-lg"></span>
+  </div>
+
+  <script data-stitch-original-script="f264b83f7682f936===../../images/room_standard_queen.jpg|||e78c57bad02401c1===../../images/room_standard_twin.jpg|||d28c08684ba46ad7===../../images/room_deluxe_king.jpg|||2c9f6797dc91910c===../../images/room_deluxe_terrace.jpg|||ce659af574086d79===../../images/room_suite_royal.jpg|||2947af306263260b===../../images/room_suite_penthouse.jpg|||ce659af574086d79===../../images/room_suite_royal.jpg|||d28c08684ba46ad7===../../images/room_deluxe_king.jpg|||f264b83f7682f936===../../images/room_standard_queen.jpg">
+    let currentCategory = 'All';
+    let deleteTargetIndex = -1;
+    const rooms = [
+      { number: '#104', name: 'Courtyard Queen', category: 'Standard', bed: 'Queen Bed', capacity: 2, price: 195, status: 'Occupied', img: '/images/room_standard_queen.jpg', amenities: '320 sq ft · High-speed Wi-Fi · Rain shower · Artisan coffee station' },
+      { number: '#109', name: 'Garden Twin', category: 'Standard', bed: '2 Twin Beds', capacity: 2, price: 210, status: 'Available', img: '/images/room_standard_twin.jpg', amenities: '340 sq ft · Courtyard view · Writing desk · Plush cotton linens' },
+      { number: '#208', name: 'Lakeview King', category: 'Deluxe', bed: 'King Bed', capacity: 2, price: 340, status: 'Reserved', img: '/images/room_deluxe_king.jpg', amenities: '480 sq ft · Premium amenities: Nespresso bar, soaking tub, lounge corner, evening turndown' },
+      { number: '#214', name: 'Terrace Deluxe', category: 'Deluxe', bed: 'King Bed', capacity: 3, price: 385, status: 'Available', img: '/images/room_deluxe_terrace.jpg', amenities: '520 sq ft · Premium amenities: Private balcony terrace, velvet daybed, Dyson hair care' },
+      { number: '#401', name: 'Royal Horizon Suite', category: 'Suite', bed: 'King Bed + Sofa', capacity: 4, price: 680, status: 'Occupied', img: '/images/room_suite_royal.jpg', amenities: '860 sq ft · Luxury amenities & separate living salon: Dining table for 4, butler pantry, panoramic lake view' },
+      { number: '#501', name: 'Presidential Penthouse', category: 'Suite', bed: 'Master King + Salon', capacity: 4, price: 950, status: 'Available', img: '/images/room_suite_penthouse.jpg', amenities: '1,240 sq ft · Luxury amenities & private living area: Grand dining salon, private terrace, dedicated concierge' }
+    ];
+
+    function toggleSidebar(open) {
+      const s = document.getElementById('app-sidebar');
+      const b = document.getElementById('sidebar-backdrop');
+      s.classList.toggle('-translate-x-full', !open);
+      b.classList.toggle('hidden', !open);
+    }
+
+    function filterRooms(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-tab').forEach(el => {
+        el.className = 'cat-tab px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change';
+        el.setAttribute('aria-selected', 'false');
+      });
+      btn.className = 'cat-tab px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change';
+      btn.setAttribute('aria-selected', 'true');
+      renderRooms();
+    }
+
+    function statusBadge(status) {
+      if (status === 'Available') return '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Available</span>';
+      if (status === 'Occupied') return '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-info-container text-on-info-container font-label text-label-md"><span class="w-1.5 h-1.5 rounded-full bg-info"></span>Occupied</span>';
+      return '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md"><span class="w-1.5 h-1.5 rounded-full bg-warning"></span>Reserved</span>';
+    }
+
+    function categoryBadge(cat) {
+      if (cat === 'Suite') return '<span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Suite</span>';
+      if (cat === 'Deluxe') return '<span class="px-2.5 py-1 rounded-full bg-info-container text-on-info-container font-label text-label-md">Deluxe</span>';
+      return '<span class="px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md">Standard</span>';
+    }
+
+    function renderRooms() {
+      const q = document.getElementById('room-search').value.trim().toLowerCase();
+      const st = document.getElementById('status-filter').value;
+      const grid = document.getElementById('rooms-grid');
+      const filtered = rooms.map((r, i) => ({ ...r, idx: i })).filter(r => {
+        if (currentCategory !== 'All' && r.category !== currentCategory) return false;
+        if (st !== 'All' && r.status !== st) return false;
+        if (q && !(r.number + ' ' + r.name + ' ' + r.bed + ' ' + r.amenities).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      grid.innerHTML = filtered.map(r => `
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 overflow-hidden shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="relative h-44 w-full overflow-hidden">
+              <img src="${r.img}" alt="${r.category} ${r.name}" onerror="this.onerror=null;this.src='/images/room_standard_queen.svg'" class="w-full h-full object-cover">
+              <div class="absolute top-3 left-3">${categoryBadge(r.category)}</div>
+              <div class="absolute top-3 right-3">${statusBadge(r.status)}</div>
+            </div>
+            <div class="p-5 flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="font-mono text-mono-md text-light-secondary tabular-nums">${r.number}</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">${r.name}</h2>
+                </div>
+                <p class="font-headline text-headline-sm text-light-primary tabular-nums">$${r.price}<span class="font-body text-body-sm text-light-on-surface-variant font-normal">/n</span></p>
+              </div>
+              <div class="flex flex-wrap items-center gap-4 text-light-on-surface-variant font-body text-body-sm">
+                <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined" style="font-size: 16px;">king_bed</span>${r.bed}</span>
+                <span class="inline-flex items-center gap-1 tabular-nums"><span class="material-symbols-outlined" style="font-size: 16px;">person</span>Up to ${r.capacity} Guests</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant line-clamp-2">${r.amenities}</p>
+            </div>
+          </div>
+          <footer class="px-5 py-3.5 bg-light-surface-container-low/60 border-t border-light-outline-variant/50 flex items-center justify-between gap-2">
+            <button type="button" onclick="openDetailModal(${r.idx})" class="font-label text-label-md text-light-primary hover:underline">View Details</button>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="openEditRoomModal(${r.idx})" aria-label="Edit ${r.number}" class="p-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined" style="font-size: 17px;">edit</span>
+              </button>
+              <button type="button" onclick="openDeleteModal(${r.idx})" aria-label="Delete ${r.number}" class="p-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-error hover:bg-light-error-container">
+                <span class="material-symbols-outlined" style="font-size: 17px;">delete</span>
+              </button>
+            </div>
+          </footer>
+        </article>
+      `).join('');
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function openDetailModal(idx) {
+      const r = rooms[idx];
+      document.getElementById('detail-room-img').onerror = function(){ this.onerror=null; this.src='/images/room_standard_queen.svg'; };
+      document.getElementById('detail-room-img').src = r.img;
+      document.getElementById('detail-room-img').alt = r.name;
+      document.getElementById('detail-room-title').textContent = `${r.number} — ${r.name}`;
+      document.getElementById('detail-room-badge').innerHTML = `${r.category} Room`;
+      document.getElementById('detail-room-badge').className = 'inline-flex px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md mb-1.5';
+      document.getElementById('detail-room-specs').innerHTML = `
+        <div><span class="font-body text-body-sm text-light-on-surface-variant">Bed Type</span><p class="font-title text-title-sm text-light-primary">${r.bed}</p></div>
+        <div><span class="font-body text-body-sm text-light-on-surface-variant">Max Capacity</span><p class="font-title text-title-sm text-light-primary">${r.capacity} Guests</p></div>
+        <div><span class="font-body text-body-sm text-light-on-surface-variant">Nightly Rate</span><p class="font-title text-title-sm text-light-primary tabular-nums">$${r.price}.00</p></div>
+        <div><span class="font-body text-body-sm text-light-on-surface-variant">Status</span><p class="font-title text-title-sm text-light-primary">${r.status}</p></div>
+      `;
+      document.getElementById('detail-room-amenities').textContent = r.amenities;
+      document.getElementById('room-detail-modal').classList.remove('hidden');
+    }
+
+    function openAddRoomModal() {
+      document.getElementById('rf-edit-index').value = '-1';
+      document.getElementById('room-form-title').textContent = 'Add New Room';
+      document.getElementById('rf-number').value = '';
+      document.getElementById('rf-name').value = '';
+      document.getElementById('rf-bed').value = 'King Bed';
+      document.getElementById('rf-capacity').value = 2;
+      document.getElementById('rf-price').value = 260;
+      document.getElementById('rf-amenities').value = '';
+      document.getElementById('room-form-modal').classList.remove('hidden');
+    }
+
+    function openEditRoomModal(idx) {
+      const r = rooms[idx];
+      document.getElementById('rf-edit-index').value = idx;
+      document.getElementById('room-form-title').textContent = `Edit Room ${r.number}`;
+      document.getElementById('rf-number').value = r.number;
+      document.getElementById('rf-category').value = r.category;
+      document.getElementById('rf-bed').value = r.bed;
+      document.getElementById('rf-capacity').value = r.capacity;
+      document.getElementById('rf-price').value = r.price;
+      document.getElementById('rf-status').value = r.status;
+      document.getElementById('rf-name').value = r.name;
+      document.getElementById('rf-amenities').value = r.amenities;
+      document.getElementById('room-form-modal').classList.remove('hidden');
+    }
+
+    function saveRoom(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('rf-edit-index').value, 10);
+      const cat = document.getElementById('rf-category').value;
+      const defaultImg = cat === 'Suite' ? '/images/room_suite_royal.svg' : cat === 'Deluxe' ? '/images/room_deluxe_king.svg' : '/images/room_standard_queen.svg';
+      const payload = {
+        number: document.getElementById('rf-number').value.trim(),
+        category: cat,
+        bed: document.getElementById('rf-bed').value.trim(),
+        capacity: parseInt(document.getElementById('rf-capacity').value, 10) || 2,
+        price: parseInt(document.getElementById('rf-price').value, 10) || 200,
+        status: document.getElementById('rf-status').value,
+        name: document.getElementById('rf-name').value.trim(),
+        amenities: document.getElementById('rf-amenities').value.trim(),
+        img: idx >= 0 ? rooms[idx].img : defaultImg
+      };
+      if (idx >= 0) {
+        rooms[idx] = payload;
+        showToast(`Updated Room ${payload.number}`);
+      } else {
+        rooms.unshift(payload);
+        showToast(`Added Room ${payload.number}`);
+      }
+      closeModal('room-form-modal');
+      renderRooms();
+    }
+
+    function openDeleteModal(idx) {
+      deleteTargetIndex = idx;
+      document.getElementById('delete-room-desc').textContent = `Are you sure you want to remove Room ${rooms[idx].number} (${rooms[idx].name}) from active inventory?`;
+      document.getElementById('delete-room-modal').classList.remove('hidden');
+    }
+
+    function confirmDeleteRoom() {
+      if (deleteTargetIndex >= 0) {
+        const removed = rooms.splice(deleteTargetIndex, 1)[0];
+        showToast(`Removed Room ${removed.number}`);
+        deleteTargetIndex = -1;
+        renderRooms();
+      }
+      closeModal('delete-room-modal');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+
+    renderRooms();
+  </script>
+
+
+<script src="/integration.js"></script>
+</body></html>

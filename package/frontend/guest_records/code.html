@@ -1,0 +1,417 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guest Records — Aurelia Grand PMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold-accent': '#BB7125',
+        'success': '#1B6B46',
+        'on-success': '#FFFFFF',
+        'success-container': '#E2F4EA',
+        'on-success-container': '#0F452B',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D6',
+        'on-warning-container': '#5C3500',
+        'info': '#12354E',
+        'on-info': '#FFFFFF',
+        'info-container': '#E7F2FF',
+        'on-info-container': '#001D31',
+        'light-primary': '#001F34',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#12354E',
+        'light-on-primary-container': '#DCE9F5',
+        'light-secondary': '#8E4E00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEEE2',
+        'light-on-secondary-container': '#6C3A00',
+        'light-tertiary': '#381202',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#532613',
+        'light-on-tertiary-container': '#FFEDE7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F3',
+        'light-on-background': '#251A08',
+        'light-surface': '#FFF8F3',
+        'light-surface-dim': '#EDD7BA',
+        'light-surface-bright': '#FFF8F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF2E3',
+        'light-surface-container': '#FFEBD2',
+        'light-surface-container-high': '#FBE5C8',
+        'light-surface-container-highest': '#F5DFC2',
+        'light-on-surface': '#251A08',
+        'light-surface-variant': '#DFE3EA',
+        'light-on-surface-variant': '#42474D',
+        'light-outline': '#73777E',
+        'light-outline-variant': '#C2C7CD',
+        'light-inverse-surface': '#3B2E1B',
+        'light-inverse-on-surface': '#FFEEDA',
+        'light-inverse-primary': '#AACAE9',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#AACAE9',
+        'dark-on-primary': '#0F334C',
+        'dark-primary-container': '#12354E',
+        'dark-on-primary-container': '#DCE9F5',
+        'dark-secondary': '#FFB778',
+        'dark-on-secondary': '#4C2700',
+        'dark-secondary-container': '#925000',
+        'dark-on-secondary-container': '#FFD4B2',
+        'dark-tertiary': '#FEB59A',
+        'dark-on-tertiary': '#502411',
+        'dark-tertiary-container': '#532613',
+        'dark-on-tertiary-container': '#FFEDE7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1C1203',
+        'dark-on-background': '#F5DFC2',
+        'dark-surface': '#1C1203',
+        'dark-surface-dim': '#1C1203',
+        'dark-surface-bright': '#443723',
+        'dark-surface-container-lowest': '#160C01',
+        'dark-surface-container-low': '#251A08',
+        'dark-surface-container': '#291E0B',
+        'dark-surface-container-high': '#342815',
+        'dark-surface-container-highest': '#40331F',
+        'dark-on-surface': '#F5DFC2',
+        'dark-surface-variant': '#42474D',
+        'dark-on-surface-variant': '#C2C7CD',
+        'dark-outline': '#8C9197',
+        'dark-outline-variant': '#42474D',
+        'dark-inverse-surface': '#F5DFC2',
+        'dark-inverse-on-surface': '#3B2E1B',
+        'dark-inverse-primary': '#42617C',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-light-scrim/50 z-30 lg:hidden hidden" onclick="toggleSidebar(false)"></div>
+
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-light-primary text-light-on-primary flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 lg:static lg:shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between gap-3 px-2 pt-1">
+          <a href="/dashboard" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="w-9 h-9 rounded-md bg-gold-accent text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">domain</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary tracking-tight">Aurelia Grand</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary-container">Hospitality PMS</span>
+            </div>
+          </a>
+          <button type="button" class="lg:hidden text-light-on-primary-container hover:text-light-on-primary p-1" aria-label="Close navigation" onclick="toggleSidebar(false)">
+            <span class="material-symbols-outlined" style="font-size: 22px;">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main Navigation" class="flex flex-col gap-1">
+          <a href="/dashboard" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="/rooms" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">bed</span>
+            <span data-design-text-token="label-lg">Room Management</span>
+          </a>
+          <a href="/bookings" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">Bookings</span>
+          </a>
+          <a href="/checkin" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">luggage</span>
+            <span data-design-text-token="label-lg">Check-in / Check-out</span>
+          </a>
+          <a href="/billing" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Billing &amp; Invoices</span>
+          </a>
+          <a href="/guests" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-light-primary-container text-light-on-primary border border-gold-accent/40 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-gold-accent" style="font-size: 20px; font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Guest Records</span>
+          </a>
+          <a href="/reports" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">analytics</span>
+            <span data-design-text-token="label-lg">Reports &amp; Analytics</span>
+          </a>
+          <a href="/settings" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-5 border-t border-light-on-primary-container/20">
+        <div class="flex items-center gap-3 px-2 py-1.5">
+          <div class="w-9 h-9 rounded-full bg-light-primary-container border border-gold-accent/50 text-light-on-primary flex items-center justify-center font-title text-title-sm shrink-0">CV</div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-primary truncate">Clara Vance</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container truncate">Front Desk Director</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 lg:px-8 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" class="lg:hidden p-2 rounded border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low" aria-label="Open navigation" onclick="toggleSidebar(true)">
+            <span class="material-symbols-outlined" style="font-size: 20px;">menu</span>
+          </button>
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Guest Records</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">CRM directory with stay counts, contact details, and payment history</p>
+          </div>
+        </div>
+        <button type="button" onclick="openGuestModal(-1)" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">person_add</span>
+          <span>Add Guest</span>
+        </button>
+      </header>
+
+      <main class="flex-1 p-4 lg:p-8 flex flex-col gap-6 max-w-7xl w-full mx-auto">
+        <section class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="relative flex-1 max-w-md">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-light-on-surface-variant pointer-events-none" style="font-size: 18px;" aria-hidden="true">search</span>
+            <input id="guest-search" type="search" oninput="renderGuests()" placeholder="Search Guest ID, name, phone, or email..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-9 pr-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          </div>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Click <strong>View Profile</strong> to inspect full booking and transaction history.</span>
+        </section>
+
+        <section class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 overflow-x-auto shadow-sm">
+          <table class="w-full text-left border-collapse min-w-[880px]">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant/60">
+              <tr>
+                <th class="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">Guest ID</th>
+                <th class="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">Full Name</th>
+                <th class="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">Contact</th>
+                <th class="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">Address</th>
+                <th class="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">Total Visits</th>
+                <th class="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="guests-body" class="divide-y divide-light-outline-variant/40"></tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add/Edit Guest Modal -->
+  <div id="guest-modal" class="fixed inset-0 z-50 bg-light-scrim/50 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="gm-title">
+    <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 shadow-lg w-full max-w-lg p-6 flex flex-col gap-5">
+      <div class="flex items-center justify-between gap-3">
+        <h2 id="gm-title" class="font-headline text-headline-sm text-light-primary">Add Guest Record</h2>
+        <button type="button" onclick="closeGuestModal()" aria-label="Close modal" class="w-8 h-8 rounded-full border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined" style="font-size: 18px;">close</span>
+        </button>
+      </div>
+      <form onsubmit="saveGuest(event)" class="flex flex-col gap-4">
+        <input type="hidden" id="gm-idx" value="-1">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-light-on-surface">Full Name</span>
+          <input id="gm-name" type="text" required placeholder="e.g., Eleanor Vance" class="rounded border border-light-outline-variant px-3.5 py-2 font-body text-body-md">
+        </label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface">Phone Number</span>
+            <input id="gm-phone" type="tel" required placeholder="+41 79 441 8820" class="rounded border border-light-outline-variant px-3.5 py-2 font-body text-body-md">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface">Email Address</span>
+            <input id="gm-email" type="email" required placeholder="guest@domain.com" class="rounded border border-light-outline-variant px-3.5 py-2 font-body text-body-md">
+          </label>
+        </div>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-light-on-surface">Address</span>
+          <input id="gm-address" type="text" required placeholder="City, Country" class="rounded border border-light-outline-variant px-3.5 py-2 font-body text-body-md">
+        </label>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeGuestModal()" class="px-4 py-2 rounded border border-light-outline-variant text-light-primary font-label text-label-lg hover:bg-light-surface-container-low">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">Save Guest</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-light-primary text-light-on-primary px-4 py-3 rounded-lg shadow-lg flex items-center gap-2.5 hidden" role="status">
+    <span class="material-symbols-outlined text-gold-accent" style="font-size: 20px;" aria-hidden="true">check_circle</span>
+    <span id="toast-msg" data-design-text-token="label-lg" class="font-label text-label-lg"></span>
+  </div>
+
+  <script>
+    const guests = [
+      { id: 'GST-1042', name: 'Eleanor Vance', phone: '+41 79 441 8820', email: 'e.vance@atelier.ch', address: 'Bahnhofstrasse 18, Zurich', visits: 6, tier: 'VIP Gold' },
+      { id: 'GST-1043', name: 'Julian Mercer', phone: '+44 7700 900412', email: 'j.mercer@mercerlaw.co.uk', address: '14 Mayfair Square, London', visits: 4, tier: 'Returning' },
+      { id: 'GST-1044', name: 'Claire Beaumont', phone: '+33 6 12 45 88 90', email: 'claire@beaumont.fr', address: '22 Rue Saint-Honoré, Paris', visits: 2, tier: 'Standard' },
+      { id: 'GST-1045', name: 'Henrik Lindqvist', phone: '+46 70 123 45 67', email: 'henrik@nordicventures.se', address: 'Strandvägen 9, Stockholm', visits: 8, tier: 'VIP Gold' },
+      { id: 'GST-1046', name: 'Sofia Castellanos', phone: '+34 611 234 567', email: 'sofia@castellanos.es', address: 'Paseo de Gracia 41, Barcelona', visits: 3, tier: 'Returning' }
+    ];
+
+    function toggleSidebar(open) {
+      document.getElementById('app-sidebar').classList.toggle('-translate-x-full', !open);
+      document.getElementById('sidebar-backdrop').classList.toggle('hidden', !open);
+    }
+
+    function renderGuests() {
+      const q = document.getElementById('guest-search').value.trim().toLowerCase();
+      const tbody = document.getElementById('guests-body');
+      tbody.innerHTML = guests.filter(g => (g.id + ' ' + g.name + ' ' + g.phone + ' ' + g.email + ' ' + g.address).toLowerCase().includes(q)).map((g, idx) => `
+        <tr class="hover:bg-light-surface-container-low/50 transition-colors duration-state-change">
+          <td class="px-5 py-4 font-mono text-mono-md text-light-primary tabular-nums">${g.id}</td>
+          <td class="px-5 py-4">
+            <div class="font-body text-body-md text-light-on-surface">${g.name}</div>
+            <span class="inline-flex px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md mt-1">${g.tier}</span>
+          </td>
+          <td class="px-5 py-4">
+            <div class="font-body text-body-md text-light-on-surface">${g.phone}</div>
+            <div class="font-body text-body-sm text-light-on-surface-variant">${g.email}</div>
+          </td>
+          <td class="px-5 py-4 font-body text-body-md text-light-on-surface-variant">${g.address}</td>
+          <td class="px-5 py-4 font-title text-title-sm text-light-primary tabular-nums">${g.visits} stays</td>
+          <td class="px-5 py-4 text-right whitespace-nowrap">
+            <a href="/guest-profile" class="font-label text-label-md text-light-primary hover:underline mr-4">View Profile</a>
+            <button type="button" onclick="openGuestModal(${idx})" class="font-label text-label-md text-light-secondary hover:underline">Edit</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openGuestModal(idx) {
+      document.getElementById('gm-idx').value = idx;
+      if (idx >= 0) {
+        const g = guests[idx];
+        document.getElementById('gm-title').textContent = `Edit ${g.name}`;
+        document.getElementById('gm-name').value = g.name;
+        document.getElementById('gm-phone').value = g.phone;
+        document.getElementById('gm-email').value = g.email;
+        document.getElementById('gm-address').value = g.address;
+      } else {
+        document.getElementById('gm-title').textContent = 'Add Guest Record';
+        document.getElementById('gm-name').value = '';
+        document.getElementById('gm-phone').value = '';
+        document.getElementById('gm-email').value = '';
+        document.getElementById('gm-address').value = '';
+      }
+      document.getElementById('guest-modal').classList.remove('hidden');
+    }
+
+    function closeGuestModal() { document.getElementById('guest-modal').classList.add('hidden'); }
+
+    function saveGuest(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('gm-idx').value, 10);
+      const data = {
+        id: idx >= 0 ? guests[idx].id : 'GST-' + Math.floor(1047 + Math.random() * 100),
+        name: document.getElementById('gm-name').value.trim(),
+        phone: document.getElementById('gm-phone').value.trim(),
+        email: document.getElementById('gm-email').value.trim(),
+        address: document.getElementById('gm-address').value.trim(),
+        visits: idx >= 0 ? guests[idx].visits : 1,
+        tier: idx >= 0 ? guests[idx].tier : 'New Guest'
+      };
+      if (idx >= 0) {
+        guests[idx] = data;
+        showToast(`Updated record for ${data.name}`);
+      } else {
+        guests.unshift(data);
+        showToast(`Added guest ${data.name} (${data.id})`);
+      }
+      closeGuestModal();
+      renderGuests();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+
+    renderGuests();
+  </script>
+
+
+<script src="/integration.js"></script>
+</body></html>

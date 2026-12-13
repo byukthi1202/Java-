@@ -1,0 +1,508 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billing &amp; Invoices — Aurelia Grand PMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold-accent': '#BB7125',
+        'success': '#1B6B46',
+        'on-success': '#FFFFFF',
+        'success-container': '#E2F4EA',
+        'on-success-container': '#0F452B',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D6',
+        'on-warning-container': '#5C3500',
+        'info': '#12354E',
+        'on-info': '#FFFFFF',
+        'info-container': '#E7F2FF',
+        'on-info-container': '#001D31',
+        'light-primary': '#001F34',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#12354E',
+        'light-on-primary-container': '#DCE9F5',
+        'light-secondary': '#8E4E00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEEE2',
+        'light-on-secondary-container': '#6C3A00',
+        'light-tertiary': '#381202',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#532613',
+        'light-on-tertiary-container': '#FFEDE7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F3',
+        'light-on-background': '#251A08',
+        'light-surface': '#FFF8F3',
+        'light-surface-dim': '#EDD7BA',
+        'light-surface-bright': '#FFF8F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF2E3',
+        'light-surface-container': '#FFEBD2',
+        'light-surface-container-high': '#FBE5C8',
+        'light-surface-container-highest': '#F5DFC2',
+        'light-on-surface': '#251A08',
+        'light-surface-variant': '#DFE3EA',
+        'light-on-surface-variant': '#42474D',
+        'light-outline': '#73777E',
+        'light-outline-variant': '#C2C7CD',
+        'light-inverse-surface': '#3B2E1B',
+        'light-inverse-on-surface': '#FFEEDA',
+        'light-inverse-primary': '#AACAE9',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#AACAE9',
+        'dark-on-primary': '#0F334C',
+        'dark-primary-container': '#12354E',
+        'dark-on-primary-container': '#DCE9F5',
+        'dark-secondary': '#FFB778',
+        'dark-on-secondary': '#4C2700',
+        'dark-secondary-container': '#925000',
+        'dark-on-secondary-container': '#FFD4B2',
+        'dark-tertiary': '#FEB59A',
+        'dark-on-tertiary': '#502411',
+        'dark-tertiary-container': '#532613',
+        'dark-on-tertiary-container': '#FFEDE7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1C1203',
+        'dark-on-background': '#F5DFC2',
+        'dark-surface': '#1C1203',
+        'dark-surface-dim': '#1C1203',
+        'dark-surface-bright': '#443723',
+        'dark-surface-container-lowest': '#160C01',
+        'dark-surface-container-low': '#251A08',
+        'dark-surface-container': '#291E0B',
+        'dark-surface-container-high': '#342815',
+        'dark-surface-container-highest': '#40331F',
+        'dark-on-surface': '#F5DFC2',
+        'dark-surface-variant': '#42474D',
+        'dark-on-surface-variant': '#C2C7CD',
+        'dark-outline': '#8C9197',
+        'dark-outline-variant': '#42474D',
+        'dark-inverse-surface': '#F5DFC2',
+        'dark-inverse-on-surface': '#3B2E1B',
+        'dark-inverse-primary': '#42617C',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-light-scrim/50 z-30 lg:hidden hidden" onclick="toggleSidebar(false)"></div>
+
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-light-primary text-light-on-primary flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 lg:static lg:shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between gap-3 px-2 pt-1">
+          <a href="/dashboard" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="w-9 h-9 rounded-md bg-gold-accent text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">domain</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary tracking-tight">Aurelia Grand</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary-container">Hospitality PMS</span>
+            </div>
+          </a>
+          <button type="button" class="lg:hidden text-light-on-primary-container hover:text-light-on-primary p-1" aria-label="Close navigation" onclick="toggleSidebar(false)">
+            <span class="material-symbols-outlined" style="font-size: 22px;">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main Navigation" class="flex flex-col gap-1">
+          <a href="/dashboard" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="/rooms" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">bed</span>
+            <span data-design-text-token="label-lg">Room Management</span>
+          </a>
+          <a href="/bookings" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">Bookings</span>
+          </a>
+          <a href="/checkin" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">luggage</span>
+            <span data-design-text-token="label-lg">Check-in / Check-out</span>
+          </a>
+          <a href="/billing" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-light-primary-container text-light-on-primary border border-gold-accent/40 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-gold-accent" style="font-size: 20px; font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Billing &amp; Invoices</span>
+          </a>
+          <a href="/guests" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Guest Records</span>
+          </a>
+          <a href="/reports" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">analytics</span>
+            <span data-design-text-token="label-lg">Reports &amp; Analytics</span>
+          </a>
+          <a href="/settings" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-5 border-t border-light-on-primary-container/20">
+        <div class="flex items-center gap-3 px-2 py-1.5">
+          <div class="w-9 h-9 rounded-full bg-light-primary-container border border-gold-accent/50 text-light-on-primary flex items-center justify-center font-title text-title-sm shrink-0">CV</div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-primary truncate">Clara Vance</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container truncate">Front Desk Director</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" class="lg:hidden p-2 rounded border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low" aria-label="Open navigation" onclick="toggleSidebar(true)">
+            <span class="material-symbols-outlined" style="font-size: 20px;">menu</span>
+          </button>
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Billing &amp; Invoices</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Automatic folio calculation, extra services, and itemized guest invoices</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" onclick="showToast(&#39;Invoice INV-2026-0412 sent to front desk printer&#39;)" class="inline-flex items-center gap-2 px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">print</span>
+            <span>Print Invoice</span>
+          </button>
+          <button type="button" onclick="showToast(&#39;PDF Folio INV-2026-0412 generated&#39;)" class="inline-flex items-center gap-2 px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">picture_as_pdf</span>
+            <span>Download PDF</span>
+          </button>
+          <button type="button" onclick="generateInvoice()" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">receipt</span>
+            <span>Generate Invoice</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 lg:p-8 grid grid-cols-1 xl:grid-cols-12 gap-6 max-w-7xl w-full mx-auto items-start">
+        <!-- Left: Charges & Extra Services Controls -->
+        <section class="xl:col-span-5 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-6 shadow-sm flex flex-col gap-5">
+          <div>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Folio &amp; Service Charges</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Adjust room nights, extra services, discounts, and payment status.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface">Guest / Folio</span>
+              <select id="bill-guest" onchange="loadGuestFolio()" class="rounded border border-light-outline-variant px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <option value="vance">Eleanor Vance (Suite #401)</option>
+                <option value="mercer">Julian Mercer (Deluxe #208)</option>
+                <option value="lindqvist">Henrik Lindqvist (Suite #405)</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface">Number of Nights</span>
+              <input id="bill-nights" type="number" min="1" max="30" value="3" oninput="recalcBill()" class="rounded border border-light-outline-variant px-3 py-2 font-mono text-mono-md tabular-nums focus:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            </label>
+          </div>
+
+          <div class="flex flex-col gap-3 pt-2 border-t border-light-outline-variant/50">
+            <h3 class="font-title text-title-sm text-light-primary">Extra Services</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-body text-body-sm text-light-on-surface-variant">Restaurant / Food ($)</span>
+                <input id="svc-food" type="number" min="0" value="240" oninput="recalcBill()" class="rounded border border-light-outline-variant px-3 py-1.5 font-mono text-mono-md tabular-nums">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-body text-body-sm text-light-on-surface-variant">Laundry ($)</span>
+                <input id="svc-laundry" type="number" min="0" value="55" oninput="recalcBill()" class="rounded border border-light-outline-variant px-3 py-1.5 font-mono text-mono-md tabular-nums">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-body text-body-sm text-light-on-surface-variant">Room Service ($)</span>
+                <input id="svc-room" type="number" min="0" value="95" oninput="recalcBill()" class="rounded border border-light-outline-variant px-3 py-1.5 font-mono text-mono-md tabular-nums">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-body text-body-sm text-light-on-surface-variant">Spa &amp; Wellness ($)</span>
+                <input id="svc-spa" type="number" min="0" value="310" oninput="recalcBill()" class="rounded border border-light-outline-variant px-3 py-1.5 font-mono text-mono-md tabular-nums">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-body text-body-sm text-light-on-surface-variant">Additional Bed ($)</span>
+                <input id="svc-bed" type="number" min="0" value="0" oninput="recalcBill()" class="rounded border border-light-outline-variant px-3 py-1.5 font-mono text-mono-md tabular-nums">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-body text-body-sm text-light-on-surface-variant">Other Services ($)</span>
+                <input id="svc-other" type="number" min="0" value="40" oninput="recalcBill()" class="rounded border border-light-outline-variant px-3 py-1.5 font-mono text-mono-md tabular-nums">
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-light-outline-variant/50">
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Discount (%)</span>
+              <input id="bill-discount" type="number" min="0" max="50" value="5" oninput="recalcBill()" class="rounded border border-light-outline-variant px-3 py-1.5 font-mono text-mono-md tabular-nums">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Payment Method</span>
+              <select id="bill-method" onchange="recalcBill()" class="rounded border border-light-outline-variant px-3 py-1.5 font-body text-body-md">
+                <option value="Corporate Amex •••• 4018">Corporate Amex</option>
+                <option value="Visa Signature •••• 8821">Visa Signature</option>
+                <option value="Bank Wire Transfer">Wire Transfer</option>
+                <option value="Cash">Cash</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Payment Status</span>
+              <select id="bill-status" onchange="recalcBill()" class="rounded border border-light-outline-variant px-3 py-1.5 font-body text-body-md">
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+                <option value="Partial">Partial</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <!-- Right: Itemized Luxury Invoice Document -->
+        <section class="xl:col-span-7 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-6 lg:p-8 shadow-sm flex flex-col gap-6">
+          <!-- Invoice Header -->
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-light-outline-variant/60 pb-5">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-gold-accent" style="font-size: 24px;" aria-hidden="true">domain</span>
+              </div>
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-primary">Aurelia Grand Hotel</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Rue du Rhône 48, 1204 Geneva · VAT CHE-418.290.112</p>
+              </div>
+            </div>
+            <div class="text-left sm:text-right">
+              <span class="font-mono text-mono-md text-light-secondary" id="inv-number">INV-2026-0412</span>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Issued: Dec 13, 2026</p>
+              <div class="mt-1" id="inv-status-pill"></div>
+            </div>
+          </div>
+
+          <!-- Billed To -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-light-surface-container-low rounded-md p-4">
+            <div>
+              <span class="font-label text-label-md text-light-on-surface-variant">Billed To</span>
+              <p id="inv-guest-name" class="font-title text-title-md text-light-primary">Eleanor Vance</p>
+              <p id="inv-guest-sub" class="font-body text-body-sm text-light-on-surface-variant">e.vance@atelier.ch · Suite #401</p>
+            </div>
+            <div class="sm:text-right">
+              <span class="font-label text-label-md text-light-on-surface-variant">Payment Method</span>
+              <p id="inv-pay-method" class="font-title text-title-sm text-light-primary">Corporate Amex •••• 4018</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Reservation RES-8841</p>
+            </div>
+          </div>
+
+          <!-- Itemized Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant/60">
+                  <th class="py-2.5 font-label text-label-md text-light-on-surface-variant">Description</th>
+                  <th class="py-2.5 font-label text-label-md text-light-on-surface-variant text-right">Qty / Nights</th>
+                  <th class="py-2.5 font-label text-label-md text-light-on-surface-variant text-right">Unit Price</th>
+                  <th class="py-2.5 font-label text-label-md text-light-on-surface-variant text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="inv-lines" class="divide-y divide-light-outline-variant/40 font-body text-body-md"></tbody>
+            </table>
+          </div>
+
+          <!-- Totals Breakdown -->
+          <div class="border-t border-light-outline-variant/60 pt-4 flex flex-col gap-2 max-w-sm ml-auto w-full">
+            <div class="flex justify-between font-body text-body-md text-light-on-surface-variant">
+              <span>Subtotal</span>
+              <span id="inv-subtotal" class="font-mono tabular-nums">$2,780.00</span>
+            </div>
+            <div class="flex justify-between font-body text-body-md text-light-on-surface-variant">
+              <span>VIP / Corporate Discount (<span id="inv-disc-pct">5</span>%)</span>
+              <span id="inv-disc-amt" class="font-mono text-success tabular-nums">-$139.00</span>
+            </div>
+            <div class="flex justify-between font-body text-body-md text-light-on-surface-variant">
+              <span>Hospitality Tax (8.5%)</span>
+              <span id="inv-tax-amt" class="font-mono tabular-nums">$224.49</span>
+            </div>
+            <div class="flex justify-between font-body text-body-md text-light-on-surface-variant">
+              <span>City Tourism Levy ($15/night)</span>
+              <span id="inv-levy-amt" class="font-mono tabular-nums">$45.00</span>
+            </div>
+            <div class="flex justify-between items-baseline pt-3 border-t border-light-outline-variant/60">
+              <span class="font-headline text-headline-sm text-light-primary">Grand Total</span>
+              <span id="inv-grand-total" class="font-headline text-headline-md text-light-primary tabular-nums">$2,910.49</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-light-primary text-light-on-primary px-4 py-3 rounded-lg shadow-lg flex items-center gap-2.5 hidden" role="status">
+    <span class="material-symbols-outlined text-gold-accent" style="font-size: 20px;" aria-hidden="true">check_circle</span>
+    <span id="toast-msg" data-design-text-token="label-lg" class="font-label text-label-lg"></span>
+  </div>
+
+  <script>
+    const folios = {
+      vance: { name: 'Eleanor Vance', sub: 'e.vance@atelier.ch · Suite #401', roomLabel: 'Royal Horizon Suite (#401)', rate: 680, nights: 3 },
+      mercer: { name: 'Julian Mercer', sub: 'j.mercer@mercerlaw.co.uk · Deluxe #208', roomLabel: 'Lakeview Deluxe King (#208)', rate: 340, nights: 2 },
+      lindqvist: { name: 'Henrik Lindqvist', sub: 'henrik@nordicventures.se · Suite #405', roomLabel: 'Ambassador Suite (#405)', rate: 720, nights: 3 }
+    };
+
+    function toggleSidebar(open) {
+      document.getElementById('app-sidebar').classList.toggle('-translate-x-full', !open);
+      document.getElementById('sidebar-backdrop').classList.toggle('hidden', !open);
+    }
+
+    function loadGuestFolio() {
+      const f = folios[document.getElementById('bill-guest').value];
+      document.getElementById('bill-nights').value = f.nights;
+      recalcBill();
+    }
+
+    function fmt(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+    function recalcBill() {
+      const f = folios[document.getElementById('bill-guest').value];
+      const nights = Math.max(1, parseInt(document.getElementById('bill-nights').value, 10) || 1);
+      const roomTotal = f.rate * nights;
+      const items = [
+        { label: f.roomLabel, qty: `${nights} nights`, unit: f.rate, total: roomTotal },
+        { label: 'Restaurant / Dining', qty: '1', unit: parseFloat(document.getElementById('svc-food').value) || 0 },
+        { label: 'Laundry & Pressing', qty: '1', unit: parseFloat(document.getElementById('svc-laundry').value) || 0 },
+        { label: 'In-Room Dining (Room Service)', qty: '1', unit: parseFloat(document.getElementById('svc-room').value) || 0 },
+        { label: 'Spa & Wellness Treatments', qty: '1', unit: parseFloat(document.getElementById('svc-spa').value) || 0 },
+        { label: 'Additional Bed', qty: '1', unit: parseFloat(document.getElementById('svc-bed').value) || 0 },
+        { label: 'Other Concierge Services', qty: '1', unit: parseFloat(document.getElementById('svc-other').value) || 0 }
+      ].map(i => ({ ...i, total: i.total !== undefined ? i.total : i.unit })).filter(i => i.total > 0);
+
+      const subtotal = items.reduce((s, i) => s + i.total, 0);
+      const discPct = Math.max(0, parseFloat(document.getElementById('bill-discount').value) || 0);
+      const discAmt = subtotal * (discPct / 100);
+      const taxable = subtotal - discAmt;
+      const taxAmt = taxable * 0.085;
+      const levyAmt = nights * 15;
+      const grand = taxable + taxAmt + levyAmt;
+
+      document.getElementById('inv-guest-name').textContent = f.name;
+      document.getElementById('inv-guest-sub').textContent = f.sub;
+      document.getElementById('inv-pay-method').textContent = document.getElementById('bill-method').value;
+
+      const st = document.getElementById('bill-status').value;
+      const stCls = st === 'Paid' ? 'bg-success-container text-on-success-container' : st === 'Partial' ? 'bg-info-container text-on-info-container' : 'bg-warning-container text-on-warning-container';
+      document.getElementById('inv-status-pill').innerHTML = `<span class="inline-flex px-2.5 py-0.5 rounded-full font-label text-label-md ${stCls}">${st}</span>`;
+
+      document.getElementById('inv-lines').innerHTML = items.map(i => `
+        <tr>
+          <td class="py-3 text-light-on-surface">${i.label}</td>
+          <td class="py-3 text-right text-light-on-surface-variant tabular-nums">${i.qty}</td>
+          <td class="py-3 text-right font-mono text-mono-md text-light-on-surface-variant tabular-nums">${fmt(i.unit)}</td>
+          <td class="py-3 text-right font-mono text-mono-md text-light-primary tabular-nums">${fmt(i.total)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('inv-subtotal').textContent = fmt(subtotal);
+      document.getElementById('inv-disc-pct').textContent = discPct;
+      document.getElementById('inv-disc-amt').textContent = '-' + fmt(discAmt);
+      document.getElementById('inv-tax-amt').textContent = fmt(taxAmt);
+      document.getElementById('inv-levy-amt').textContent = fmt(levyAmt);
+      document.getElementById('inv-grand-total').textContent = fmt(grand);
+    }
+
+    function generateInvoice() {
+      const num = 'INV-2026-' + Math.floor(413 + Math.random() * 500);
+      document.getElementById('inv-number').textContent = num;
+      showToast(`Invoice ${num} finalized and saved to guest folio`);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+
+    recalcBill();
+  </script>
+
+
+<script src="/integration.js"></script>
+</body></html>

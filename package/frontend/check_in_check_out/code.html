@@ -1,0 +1,530 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check-in &amp; Check-out — Aurelia Grand PMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold-accent': '#BB7125',
+        'success': '#1B6B46',
+        'on-success': '#FFFFFF',
+        'success-container': '#E2F4EA',
+        'on-success-container': '#0F452B',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D6',
+        'on-warning-container': '#5C3500',
+        'info': '#12354E',
+        'on-info': '#FFFFFF',
+        'info-container': '#E7F2FF',
+        'on-info-container': '#001D31',
+        'light-primary': '#001F34',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#12354E',
+        'light-on-primary-container': '#DCE9F5',
+        'light-secondary': '#8E4E00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEEE2',
+        'light-on-secondary-container': '#6C3A00',
+        'light-tertiary': '#381202',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#532613',
+        'light-on-tertiary-container': '#FFEDE7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F3',
+        'light-on-background': '#251A08',
+        'light-surface': '#FFF8F3',
+        'light-surface-dim': '#EDD7BA',
+        'light-surface-bright': '#FFF8F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF2E3',
+        'light-surface-container': '#FFEBD2',
+        'light-surface-container-high': '#FBE5C8',
+        'light-surface-container-highest': '#F5DFC2',
+        'light-on-surface': '#251A08',
+        'light-surface-variant': '#DFE3EA',
+        'light-on-surface-variant': '#42474D',
+        'light-outline': '#73777E',
+        'light-outline-variant': '#C2C7CD',
+        'light-inverse-surface': '#3B2E1B',
+        'light-inverse-on-surface': '#FFEEDA',
+        'light-inverse-primary': '#AACAE9',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#AACAE9',
+        'dark-on-primary': '#0F334C',
+        'dark-primary-container': '#12354E',
+        'dark-on-primary-container': '#DCE9F5',
+        'dark-secondary': '#FFB778',
+        'dark-on-secondary': '#4C2700',
+        'dark-secondary-container': '#925000',
+        'dark-on-secondary-container': '#FFD4B2',
+        'dark-tertiary': '#FEB59A',
+        'dark-on-tertiary': '#502411',
+        'dark-tertiary-container': '#532613',
+        'dark-on-tertiary-container': '#FFEDE7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1C1203',
+        'dark-on-background': '#F5DFC2',
+        'dark-surface': '#1C1203',
+        'dark-surface-dim': '#1C1203',
+        'dark-surface-bright': '#443723',
+        'dark-surface-container-lowest': '#160C01',
+        'dark-surface-container-low': '#251A08',
+        'dark-surface-container': '#291E0B',
+        'dark-surface-container-high': '#342815',
+        'dark-surface-container-highest': '#40331F',
+        'dark-on-surface': '#F5DFC2',
+        'dark-surface-variant': '#42474D',
+        'dark-on-surface-variant': '#C2C7CD',
+        'dark-outline': '#8C9197',
+        'dark-outline-variant': '#42474D',
+        'dark-inverse-surface': '#F5DFC2',
+        'dark-inverse-on-surface': '#3B2E1B',
+        'dark-inverse-primary': '#42617C',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-light-scrim/50 z-30 lg:hidden hidden" onclick="toggleSidebar(false)"></div>
+
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-light-primary text-light-on-primary flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 lg:static lg:shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between gap-3 px-2 pt-1">
+          <a href="/dashboard" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="w-9 h-9 rounded-md bg-gold-accent text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">domain</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary tracking-tight">Aurelia Grand</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary-container">Hospitality PMS</span>
+            </div>
+          </a>
+          <button type="button" class="lg:hidden text-light-on-primary-container hover:text-light-on-primary p-1" aria-label="Close navigation" onclick="toggleSidebar(false)">
+            <span class="material-symbols-outlined" style="font-size: 22px;">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main Navigation" class="flex flex-col gap-1">
+          <a href="/dashboard" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="/rooms" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">bed</span>
+            <span data-design-text-token="label-lg">Room Management</span>
+          </a>
+          <a href="/bookings" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">Bookings</span>
+          </a>
+          <a href="/checkin" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-light-primary-container text-light-on-primary border border-gold-accent/40 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-gold-accent" style="font-size: 20px; font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">luggage</span>
+            <span data-design-text-token="label-lg">Check-in / Check-out</span>
+          </a>
+          <a href="/billing" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Billing &amp; Invoices</span>
+          </a>
+          <a href="/guests" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Guest Records</span>
+          </a>
+          <a href="/reports" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">analytics</span>
+            <span data-design-text-token="label-lg">Reports &amp; Analytics</span>
+          </a>
+          <a href="/settings" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-5 border-t border-light-on-primary-container/20">
+        <div class="flex items-center gap-3 px-2 py-1.5">
+          <div class="w-9 h-9 rounded-full bg-light-primary-container border border-gold-accent/50 text-light-on-primary flex items-center justify-center font-title text-title-sm shrink-0">CV</div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-primary truncate">Clara Vance</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container truncate">Front Desk Director</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 lg:px-8 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" class="lg:hidden p-2 rounded border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low" aria-label="Open navigation" onclick="toggleSidebar(true)">
+            <span class="material-symbols-outlined" style="font-size: 20px;">menu</span>
+          </button>
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Check-in &amp; Check-out</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Manage guest arrivals, room assignments, and final departures</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 bg-light-surface-container-low p-1 rounded-lg border border-light-outline-variant/60" role="tablist">
+          <button type="button" id="tab-checkin" role="tab" aria-selected="true" onclick="setMode(&#39;checkin&#39;)" class="px-4 py-2 rounded font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change">Arrivals (Check-in)</button>
+          <button type="button" id="tab-checkout" role="tab" aria-selected="false" onclick="setMode(&#39;checkout&#39;)" class="px-4 py-2 rounded font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Departures (Check-out)</button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 lg:p-8 flex flex-col gap-6 max-w-7xl w-full mx-auto">
+        <!-- CHECK-IN PANEL -->
+        <section id="panel-checkin" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: Search & Arrival Queue -->
+          <div class="lg:col-span-5 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-5 shadow-sm flex flex-col gap-4">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Search Reservations for Check-in</h2>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-light-on-surface-variant pointer-events-none" style="font-size: 18px;" aria-hidden="true">search</span>
+              <input id="ci-search" type="search" oninput="filterArrivals()" placeholder="Search Booking ID or Guest Name..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-9 pr-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            </div>
+            <div id="arrivals-list" class="flex flex-col gap-2.5"></div>
+          </div>
+
+          <!-- Right: Verification & Room Assignment -->
+          <div class="lg:col-span-7 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-6 shadow-sm flex flex-col gap-5">
+            <div class="flex items-start justify-between gap-3 border-b border-light-outline-variant/50 pb-4">
+              <div>
+                <span class="font-mono text-mono-md text-light-secondary" id="ci-sel-id">RES-8842</span>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary" id="ci-sel-guest">Julian Mercer</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant" id="ci-sel-meta">Deluxe King · Dec 13 – Dec 15, 2026 (2 nights · 2 guests)</p>
+              </div>
+              <span id="ci-sel-badge" class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Confirmed</span>
+            </div>
+
+            <form onsubmit="completeCheckIn(event)" class="flex flex-col gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Confirm Guest Email</span>
+                  <input id="ci-email" type="email" value="j.mercer@mercerlaw.co.uk" required class="rounded border border-light-outline-variant px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Confirm Contact Phone</span>
+                  <input id="ci-phone" type="tel" value="+44 7700 900412" required class="rounded border border-light-outline-variant px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Assign Available Room</span>
+                  <select id="ci-room-assign" class="rounded border border-light-outline-variant px-3.5 py-2 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <option value="#208">#208 — Deluxe Lakeview King (Ready)</option>
+                    <option value="#214">#214 — Deluxe Terrace (Ready)</option>
+                    <option value="#109">#109 — Standard Garden Twin (Ready)</option>
+                    <option value="#501">#501 — Presidential Penthouse (Ready)</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Check-in Date &amp; Time</span>
+                  <input id="ci-datetime" type="datetime-local" value="2026-12-13T14:15" required class="rounded border border-light-outline-variant px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                </label>
+              </div>
+
+              <label class="flex items-center gap-2.5 p-3 rounded bg-light-surface-container-low cursor-pointer">
+                <input type="checkbox" required class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Government-issued ID / Passport verified and security deposit pre-authorized</span>
+              </label>
+
+              <div class="flex items-center justify-between gap-3 pt-2">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Room status will automatically update to <strong>Occupied</strong>.</span>
+                <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+                  <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">key</span>
+                  <span>Complete Check-in</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- CHECK-OUT PANEL -->
+        <section id="panel-checkout" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-5 shadow-sm flex flex-col gap-4">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Search In-House Guests for Check-out</h2>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-light-on-surface-variant pointer-events-none" style="font-size: 18px;" aria-hidden="true">search</span>
+              <input id="co-search" type="search" oninput="filterDepartures()" placeholder="Search Guest Name or Room #..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-9 pr-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            </div>
+            <div id="departures-list" class="flex flex-col gap-2.5"></div>
+          </div>
+
+          <div class="lg:col-span-7 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-6 shadow-sm flex flex-col gap-5">
+            <div class="flex items-start justify-between gap-3 border-b border-light-outline-variant/50 pb-4">
+              <div>
+                <span class="font-mono text-mono-md text-light-secondary" id="co-sel-room">Room #401 · RES-8841</span>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary" id="co-sel-guest">Eleanor Vance</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant" id="co-sel-stay">Checked in Dec 10 · 3 Nights Stay · Royal Horizon Suite ($680/n)</p>
+              </div>
+              <span id="co-sel-badge" class="px-2.5 py-1 rounded-full bg-info-container text-on-info-container font-label text-label-md">Occupied</span>
+            </div>
+
+            <div class="bg-light-surface-container-low rounded-md p-4 flex flex-col gap-3">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-primary">Additional Service Charges</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex items-center justify-between gap-2 bg-light-surface-container-lowest px-3 py-2 rounded border border-light-outline-variant/60">
+                  <span class="font-body text-body-md text-light-on-surface">Restaurant / Dining ($)</span>
+                  <input id="co-svc-food" type="number" min="0" value="185" oninput="recalcCheckout()" class="w-24 text-right rounded border border-light-outline-variant px-2 py-1 font-mono text-mono-md tabular-nums">
+                </label>
+                <label class="flex items-center justify-between gap-2 bg-light-surface-container-lowest px-3 py-2 rounded border border-light-outline-variant/60">
+                  <span class="font-body text-body-md text-light-on-surface">Spa &amp; Wellness ($)</span>
+                  <input id="co-svc-spa" type="number" min="0" value="220" oninput="recalcCheckout()" class="w-24 text-right rounded border border-light-outline-variant px-2 py-1 font-mono text-mono-md tabular-nums">
+                </label>
+                <label class="flex items-center justify-between gap-2 bg-light-surface-container-lowest px-3 py-2 rounded border border-light-outline-variant/60">
+                  <span class="font-body text-body-md text-light-on-surface">Laundry &amp; Pressing ($)</span>
+                  <input id="co-svc-laundry" type="number" min="0" value="45" oninput="recalcCheckout()" class="w-24 text-right rounded border border-light-outline-variant px-2 py-1 font-mono text-mono-md tabular-nums">
+                </label>
+                <label class="flex items-center justify-between gap-2 bg-light-surface-container-lowest px-3 py-2 rounded border border-light-outline-variant/60">
+                  <span class="font-body text-body-md text-light-on-surface">Room Service ($)</span>
+                  <input id="co-svc-room" type="number" min="0" value="60" oninput="recalcCheckout()" class="w-24 text-right rounded border border-light-outline-variant px-2 py-1 font-mono text-mono-md tabular-nums">
+                </label>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2 border-t border-light-outline-variant/50 pt-4">
+              <div class="flex justify-between font-body text-body-md text-light-on-surface-variant">
+                <span>Room Stay (<span id="co-nights-lbl">3</span> nights)</span>
+                <span id="co-room-total" class="font-mono tabular-nums">$2,040.00</span>
+              </div>
+              <div class="flex justify-between font-body text-body-md text-light-on-surface-variant">
+                <span>Additional Services</span>
+                <span id="co-svc-total" class="font-mono tabular-nums">$510.00</span>
+              </div>
+              <div class="flex justify-between font-body text-body-md text-light-on-surface-variant">
+                <span>Taxes &amp; City Levy (8.5%)</span>
+                <span id="co-tax-total" class="font-mono tabular-nums">$216.75</span>
+              </div>
+              <div class="flex justify-between font-headline text-headline-sm text-light-primary pt-2 border-t border-light-outline-variant/40">
+                <span>Final Payable Amount</span>
+                <span id="co-grand-total" class="font-mono tabular-nums">$2,766.75</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Room status will update to <strong>Available</strong> after checkout.</span>
+              <div class="flex items-center gap-3">
+                <a href="/billing" class="px-4 py-2.5 rounded border border-light-outline-variant text-light-primary font-label text-label-lg hover:bg-light-surface-container-low">Open Full Folio</a>
+                <button type="button" onclick="completeCheckOut()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+                  <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">receipt_long</span>
+                  <span>Generate Invoice &amp; Check Out</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-light-primary text-light-on-primary px-4 py-3 rounded-lg shadow-lg flex items-center gap-2.5 hidden" role="status">
+    <span class="material-symbols-outlined text-gold-accent" style="font-size: 20px;" aria-hidden="true">check_circle</span>
+    <span id="toast-msg" data-design-text-token="label-lg" class="font-label text-label-lg"></span>
+  </div>
+
+  <script>
+    const arrivals = [
+      { id: 'RES-8842', guest: 'Julian Mercer', meta: 'Deluxe King · Dec 13 – Dec 15 (2n)', email: 'j.mercer@mercerlaw.co.uk', phone: '+44 7700 900412', status: 'Confirmed', room: '#208' },
+      { id: 'RES-8843', guest: 'Claire Beaumont', meta: 'Standard Queen · Dec 13 – Dec 16 (3n)', email: 'claire@beaumont.fr', phone: '+33 6 12 45 88 90', status: 'Pending', room: '#109' },
+      { id: 'RES-8844', guest: 'Arthur Pendelton', meta: 'Suite · Dec 13 – Dec 17 (4n)', email: 'a.pendelton@crest.io', phone: '+1 212 555 0144', status: 'Confirmed', room: '#501' }
+    ];
+    const departures = [
+      { id: 'RES-8841', room: '#401', guest: 'Eleanor Vance', nights: 3, rate: 680, label: 'Royal Horizon Suite ($680/n)', status: 'Occupied' },
+      { id: 'RES-8838', room: '#104', guest: 'Liam O\'Connor', nights: 2, rate: 195, label: 'Courtyard Queen ($195/n)', status: 'Occupied' }
+    ];
+    let activeDep = departures[0];
+
+    function toggleSidebar(open) {
+      document.getElementById('app-sidebar').classList.toggle('-translate-x-full', !open);
+      document.getElementById('sidebar-backdrop').classList.toggle('hidden', !open);
+    }
+
+    function setMode(m) {
+      const ci = document.getElementById('panel-checkin');
+      const co = document.getElementById('panel-checkout');
+      const tCi = document.getElementById('tab-checkin');
+      const tCo = document.getElementById('tab-checkout');
+      if (m === 'checkin') {
+        ci.classList.remove('hidden'); co.classList.add('hidden');
+        tCi.className = 'px-4 py-2 rounded font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change';
+        tCo.className = 'px-4 py-2 rounded font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change';
+      } else {
+        co.classList.remove('hidden'); ci.classList.add('hidden');
+        tCo.className = 'px-4 py-2 rounded font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change';
+        tCi.className = 'px-4 py-2 rounded font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change';
+      }
+    }
+
+    function filterArrivals() {
+      const q = document.getElementById('ci-search').value.trim().toLowerCase();
+      const list = document.getElementById('arrivals-list');
+      list.innerHTML = arrivals.filter(a => (a.id + ' ' + a.guest).toLowerCase().includes(q)).map((a, i) => `
+        <button type="button" onclick="selectArrival(${i})" class="w-full text-left p-3.5 rounded-md border border-light-outline-variant/60 hover:border-light-primary bg-light-surface-container-low/50 flex items-center justify-between gap-3 transition-colors duration-state-change">
+          <div>
+            <p class="font-title text-title-sm text-light-primary">${a.guest}</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">${a.id} · ${a.meta}</p>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">${a.status}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectArrival(idx) {
+      const a = arrivals[idx];
+      document.getElementById('ci-sel-id').textContent = a.id;
+      document.getElementById('ci-sel-guest').textContent = a.guest;
+      document.getElementById('ci-sel-meta').textContent = a.meta;
+      document.getElementById('ci-email').value = a.email;
+      document.getElementById('ci-phone').value = a.phone;
+      document.getElementById('ci-sel-badge').textContent = a.status;
+    }
+
+    function completeCheckIn(e) {
+      e.preventDefault();
+      const guest = document.getElementById('ci-sel-guest').textContent;
+      const room = document.getElementById('ci-room-assign').value;
+      document.getElementById('ci-sel-badge').textContent = 'Checked-in';
+      document.getElementById('ci-sel-badge').className = 'px-2.5 py-1 rounded-full bg-info-container text-on-info-container font-label text-label-md';
+      showToast(`${guest} checked into Room ${room}. Room status updated to Occupied.`);
+    }
+
+    function filterDepartures() {
+      const q = document.getElementById('co-search').value.trim().toLowerCase();
+      const list = document.getElementById('departures-list');
+      list.innerHTML = departures.filter(d => (d.room + ' ' + d.guest + ' ' + d.id).toLowerCase().includes(q)).map((d, i) => `
+        <button type="button" onclick="selectDeparture(${i})" class="w-full text-left p-3.5 rounded-md border border-light-outline-variant/60 hover:border-light-primary bg-light-surface-container-low/50 flex items-center justify-between gap-3 transition-colors duration-state-change">
+          <div>
+            <p class="font-title text-title-sm text-light-primary">${d.guest} <span class="font-mono text-mono-md text-light-secondary">${d.room}</span></p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">${d.id} · ${d.nights} nights</p>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-md">${d.status}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectDeparture(idx) {
+      activeDep = departures[idx];
+      document.getElementById('co-sel-room').textContent = `Room ${activeDep.room} · ${activeDep.id}`;
+      document.getElementById('co-sel-guest').textContent = activeDep.guest;
+      document.getElementById('co-sel-stay').textContent = `${activeDep.nights} Nights Stay · ${activeDep.label}`;
+      document.getElementById('co-nights-lbl').textContent = activeDep.nights;
+      recalcCheckout();
+    }
+
+    function recalcCheckout() {
+      const roomTotal = activeDep.nights * activeDep.rate;
+      const food = parseFloat(document.getElementById('co-svc-food').value) || 0;
+      const spa = parseFloat(document.getElementById('co-svc-spa').value) || 0;
+      const laundry = parseFloat(document.getElementById('co-svc-laundry').value) || 0;
+      const roomSvc = parseFloat(document.getElementById('co-svc-room').value) || 0;
+      const svcTotal = food + spa + laundry + roomSvc;
+      const tax = (roomTotal + svcTotal) * 0.085;
+      const grand = roomTotal + svcTotal + tax;
+      document.getElementById('co-room-total').textContent = '$' + roomTotal.toLocaleString('en-US', { minimumFractionDigits: 2 });
+      document.getElementById('co-svc-total').textContent = '$' + svcTotal.toLocaleString('en-US', { minimumFractionDigits: 2 });
+      document.getElementById('co-tax-total').textContent = '$' + tax.toLocaleString('en-US', { minimumFractionDigits: 2 });
+      document.getElementById('co-grand-total').textContent = '$' + grand.toLocaleString('en-US', { minimumFractionDigits: 2 });
+    }
+
+    function completeCheckOut() {
+      document.getElementById('co-sel-badge').textContent = 'Available';
+      document.getElementById('co-sel-badge').className = 'px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md';
+      showToast(`Final invoice generated for ${activeDep.guest}. Room ${activeDep.room} is now Available.`);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    filterArrivals();
+    filterDepartures();
+    recalcCheckout();
+    if (window.location.search.includes('mode=checkout')) setMode('checkout');
+  </script>
+
+
+<script src="/integration.js"></script>
+</body></html>
