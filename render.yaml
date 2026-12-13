@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: aurelia-grand-pms
+    runtime: java
+    rootDir: package
+    buildCommand: javac --add-modules jdk.httpserver -d out src/Main.java
+    startCommand: java --add-modules jdk.httpserver -cp out Main

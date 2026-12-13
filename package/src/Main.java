@@ -8,11 +8,20 @@ import java.util.concurrent.*;
 import java.util.regex.*;
 
 public class Main {
-  static final int PORT=8765;
+  static final int PORT=resolvePort();
   static final Path ROOT=Paths.get(".").toAbsolutePath().normalize();
   static final Path DATA=ROOT.resolve("data/hotel_records.txt");
   static final List<Map<String,Object>> rooms=new CopyOnWriteArrayList<>(), guests=new CopyOnWriteArrayList<>(), bookings=new CopyOnWriteArrayList<>();
   static int nextBooking=1003;
+  static int resolvePort(){
+    String value=System.getenv("PORT");
+    if(value==null||value.isBlank())return 8765;
+    try{
+      int port=Integer.parseInt(value);
+      if(port>=1&&port<=65535)return port;
+    }catch(NumberFormatException ignored){}
+    return 8765;
+  }
   public static void main(String[] args)throws Exception{
     load(); HttpServer s=HttpServer.create(new InetSocketAddress(PORT),0);
     s.createContext("/api/",Main::api); s.createContext("/",Main::staticFile);

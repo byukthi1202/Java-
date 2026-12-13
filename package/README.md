@@ -16,6 +16,11 @@ This project combines the supplied Aurelia Grand HTML/CSS frontend with a Java H
 ## Run on macOS/Linux
 Run `./run.sh`, then visit http://localhost:8765.
 
+## Deploy on Render
+The included `render.yaml` configures Render to compile and start the Java server.
+Render provides the `PORT` environment variable automatically; the server reads it
+and falls back to port `8765` when running locally.
+
 ## API endpoints
 - `GET /api/health` – server status
 - `GET /api/dashboard` – summary counts
